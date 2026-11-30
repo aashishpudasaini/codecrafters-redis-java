@@ -19,8 +19,13 @@ public class Main {
     // Wait for connection from client.
      clientSocket = serverSocket.accept();
 
+        InputStream inputStream = clientSocket.getInputStream();
+        byte[] buffer = new byte[1024];
+        int bytesRead;
+        while ((bytesRead = inputStream.read(buffer)) != -1){
         // Send the response to the client
-        clientSocket.getOutputStream().write("+PONG\r\n".getBytes());
+        clientSocket.getOutputStream().write("+PONG\r\n".getBytes());}
+
        } catch (IOException e) {
        System.out.println("IOException: " + e.getMessage());
         } finally {
