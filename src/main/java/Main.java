@@ -18,6 +18,10 @@ public class Main {
     // ensures that we don't run into 'Address already in use' errors
     serverSocket.setReuseAddress(true);
     // Wait for connection from client.
+
+        while(true){
+
+            new Thread(() -> handleClient(clientSocket)).start();
      clientSocket = serverSocket.accept();
         // Send the response to the client
      //   clientSocket.getOutputStream().write("+PONG\r\n".getBytes());
@@ -26,6 +30,7 @@ public class Main {
         int bytesRead;
         while ((bytesRead = inputStream.read(buffer)) != -1){
             clientSocket.getOutputStream().write("+PONG\r\n".getBytes());
+        }
         }
        } catch (IOException e) {
        System.out.println("IOException: " + e.getMessage());
