@@ -19,7 +19,7 @@ public class Main {
     // Wait for connection from client.
      clientSocket = serverSocket.accept();
         // Send the response to the client
-        clientSocket.getOutputStream().write("+PONG\r\n".getBytes());
+     //   clientSocket.getOutputStream().write("+PONG\r\n".getBytes());
         InputStream inputStream = clientSocket.getInputStream();
         byte[] buffer = new byte[1024];
         int bytesRead;
